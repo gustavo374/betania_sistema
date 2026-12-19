@@ -1,0 +1,145 @@
+<!-- Vista modular de Ingresos y Gastos -->
+<div class="card-section">
+  <div class="section-header">
+    <h3>Filtro por Período</h3>
+    <div class="quick-actions">
+      <input type="date" id="filtro-fecha-inicio" title="Fecha inicial" />
+      <input type="date" id="filtro-fecha-fin" title="Fecha final" />
+      <button type="button" id="btn-filtrar-movimientos" class="btn-secondary">
+        Filtrar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Formularios exclusivos para el Tesorero -->
+<div class="kpi-grid">
+  <form id="form-nuevo-ingreso" class="card-section form-stack oculto">
+    <h3>Registrar / Editar Ingreso</h3>
+    <div class="field-group">
+      <label for="ingreso-fecha">Fecha</label>
+      <input type="date" id="ingreso-fecha" required />
+    </div>
+    <div class="field-group">
+      <label for="ingreso-categoria">Concepto de Ingreso</label>
+      <select id="ingreso-categoria" required>
+        <option value="DIEZMOS">Diezmos</option>
+        <option value="OFRENDAS">Ofrendas</option>
+        <option value="DONACIONES">Donaciones</option>
+        <option value="ACTIVIDADES_ESPECIALES">Actividades especiales</option>
+        <option value="OTROS_INGRESOS">Otros ingresos</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="ingreso-monto">Monto (COP)</label>
+      <input type="number" id="ingreso-monto" min="1" step="0.01" required />
+    </div>
+    <div class="field-group">
+      <label for="ingreso-descripcion">Descripción (opcional)</label>
+      <input type="text" id="ingreso-descripcion" maxlength="250" placeholder="Ej: Culto dominical" />
+    </div>
+    <div class="quick-actions">
+    <button type="submit" id="btn-guardar-ingreso" class="btn-primary">
+      Guardar Ingreso
+    </button>
+    <button type="button" id="btn-cancelar-ingreso" class="btn-outline-oscuro oculto">
+      Cancelar edicion
+    </button>
+    </div>
+  </form>
+
+  <form id="form-nuevo-gasto" class="card-section form-stack oculto">
+    <h3>Registrar / Editar Gasto</h3>
+    <div class="field-group">
+      <label for="gasto-fecha">Fecha</label>
+      <input type="date" id="gasto-fecha" required />
+    </div>
+    <div class="field-group">
+      <label for="gasto-clasificacion">Tipo de Gasto</label>
+      <select id="gasto-clasificacion" required>
+        <option value="FIJO">Gasto Fijo</option>
+        <option value="VARIABLE">Gasto Variable</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="gasto-subcategoria">Subcategoría</label>
+      <select id="gasto-subcategoria" required>
+        <optgroup label="Gastos Fijos">
+          <option value="SERVICIOS_PUBLICOS">Servicios públicos</option>
+          <option value="ARRIENDO">Arriendo</option>
+          <option value="HONORARIOS">Honorarios</option>
+          <option value="NOMINA">Nómina</option>
+          <option value="SEGURIDAD_SOCIAL">Seguridad social</option>
+        </optgroup>
+        <optgroup label="Gastos Variables">
+          <option value="MANTENIMIENTO">Mantenimiento</option>
+          <option value="EVENTOS">Eventos</option>
+          <option value="COMPRAS_OCASIONALES">Compras ocasionales</option>
+          <option value="AYUDAS_SOCIALES">Ayudas sociales</option>
+          <option value="OTROS_GASTOS">Otros gastos</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="gasto-monto">Monto (COP)</label>
+      <input type="number" id="gasto-monto" min="1" step="0.01" required />
+    </div>
+    <div class="field-group">
+      <label for="gasto-descripcion">Descripción (opcional)</label>
+      <input type="text" id="gasto-descripcion" maxlength="250" placeholder="Ej: Factura energía eléctrica" />
+    </div>
+    <div class="quick-actions">
+    <button type="submit" id="btn-guardar-gasto" class="btn-primary">
+      Guardar Gasto
+    </button>
+    <button type="button" id="btn-cancelar-gasto" class="btn-outline-oscuro oculto">
+      Cancelar edicion
+    </button>
+    </div>
+  </form>
+</div>
+
+<!-- Tabla de Ingresos -->
+<section class="card-section">
+  <div class="section-header">
+    <h3>Historial de Ingresos</h3>
+    <strong>Total: <span id="total-ingresos-tabla">$ 0</span></strong>
+  </div>
+  <div class="tabla-responsive">
+    <table class="tabla-datos">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Concepto</th>
+          <th>Descripción</th>
+          <th>Monto</th>
+          <th class="col-acciones-tesorero oculto">Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-ingresos"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Tabla de Gastos -->
+<section class="card-section">
+  <div class="section-header">
+    <h3>Historial de Gastos</h3>
+    <strong>Total: <span id="total-gastos-tabla">$ 0</span></strong>
+  </div>
+  <div class="tabla-responsive">
+    <table class="tabla-datos">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Tipo</th>
+          <th>Subcategoría</th>
+          <th>Descripción</th>
+          <th>Monto</th>
+          <th class="col-acciones-tesorero oculto">Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-gastos"></tbody>
+    </table>
+  </div>
+</section>

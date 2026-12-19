@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema Financiero - Iglesia Presbiteriana Betania</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- PANTALLA 1: INICIO DE SESIÓN -->
+  <main id="vista-login" class="login-wrapper">
+    <section class="login-card">
+      <div class="brand-header">
+        <span class="badge-institucional">Gestión Financiera y Contable</span>
+        <h1>Iglesia Presbiteriana Betania</h1>
+        <p>Ingrese con su usuario y contraseña asignados</p>
+      </div>
+
+      <form id="form-login" class="form-stack">
+        <div class="field-group">
+          <label for="usuario">Usuario</label>
+          <input
+            type="text"
+            id="usuario"
+            name="usuario"
+            placeholder=""
+            required
+            autocomplete="username"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="password">Contraseña</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder=""
+            required
+            autocomplete="current-password"
+          />
+        </div>
+
+        <p id="mensaje-error-login" class="alert-error oculto"></p>
+
+        <button type="submit" id="btn-ingresar" class="btn-primary">
+          Ingresar al sistema
+        </button>
+      </form>
+
+      <footer class="login-footer">
+        <small>Acceso seguro según rol: Tesorero, Pastor y Consistorio</small>
+      </footer>
+    </section>
+  </main>
+
+  <!-- PANTALLA 2: PANEL PRINCIPAL (DASHBOARD) -->
+  <div id="vista-panel" class="app-shell oculto">
+    <!-- Barra lateral de navegación -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h2>Betania Finanzas</h2>
+        <span id="badge-rol" class="role-pill">ROL</span>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-modulo="resumen">Resumen General</button>
+        <button class="nav-item" data-modulo="caja-menor">Caja Menor</button>
+        <button class="nav-item" data-modulo="bancos">Cuentas Bancarias</button>
+        <button class="nav-item" data-modulo="inversiones">Inversiones</button>
+        <button class="nav-item" data-modulo="cartera">Cuentas por Cobrar / Pagar</button>
+        <button class="nav-item" data-modulo="ingresos-gastos">Ingresos y Gastos</button>
+        <button class="nav-item" data-modulo="reportes">Reportes (Excel / PDF)</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-cerrar-sesion" class="btn-outline">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <section class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="titulo-modulo">Resumen General</h2>
+          <p id="subtitulo-usuario" class="muted-text">Bienvenido al sistema financiero</p>
+        </div>
+        <div id="banner-permisos" class="permiso-tag">Modo Consulta</div>
+      </header>
+
+      <!-- Tarjetas resumen iniciales -->
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-label">Caja Menor Disponible</span>
+          <strong id="kpi-caja-menor" class="kpi-value">$ 0</strong>
+          <small class="kpi-hint">Fondo activo inicial</small>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Saldo en Bancos</span>
+          <strong id="kpi-bancos" class="kpi-value">$ 0</strong>
+          <small class="kpi-hint">Cuentas conciliadas</small>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Inversiones Vigentes</span>
+          <strong id="kpi-inversiones" class="kpi-value">$ 0</strong>
+          <small class="kpi-hint">Capital e intereses</small>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Resultado del Período</span>
+          <strong id="kpi-resultado" class="kpi-value">$ 0</strong>
+          <small class="kpi-hint">Ingresos menos gastos</small>
+        </article>
+      </div>
+
+      <!-- Panel exclusivo para el Tesorero (oculto para Pastor y Consistorio) -->
+      <section id="acciones-tesorero" class="card-section oculto">
+        <div class="section-header">
+          <h3>Acciones Rápidas de Tesorería</h3>
+          <span class="badge-tesorero">Permiso de registro y edición activo</span>
+        </div>
+        <div class="quick-actions">
+          <button class="btn-primary" type="button">+ Registrar Ingreso</button>
+          <button class="btn-primary" type="button">+ Registrar Gasto</button>
+          <button class="btn-secondary" type="button">+ Movimiento Caja Menor</button>
+          <button class="btn-secondary" type="button">+ Movimiento Bancario</button>
+        </div>
+      </section>
+
+      <!-- Panel informativo para todos los roles -->
+      <section class="card-section">
+        <div class="section-header">
+          <h3 id="titulo-detalle-modulo">Estado de Conexión y Permisos</h3>
+        </div>
+        <p id="descripcion-modulo" class="muted-text">
+          Sesión verificada contra la API central de la Iglesia Presbiteriana Betania. En el siguiente paso conectaremos los formularios y tablas reales de cada módulo financiero.
+        </p>
+      </section>
+      <!-- contenedor vacío donde se inyectarán vistas del menu lateral -->
+      <div id="contenedor-ingresos-gastos" class="oculto"></div>
+      <div id="contenedor-caja-menor" class="oculto"></div>
+      <div id="contenedor-cuentas-bancarias" class="oculto"></div>
+      <div id="contenedor-inversiones" class="oculto"></div>
+    </section>
+  </div>
+
+  <script src="js/resumen.js"></script>
+  <script src="ingresos_gastos/gestion_ingresos_gastos.js"></script>
+  <script src="caja_menor/gestion_caja_menor.js"></script>
+  <script src="cuentas_bancarias/gestion_cuentas_bancarias.js"></script>
+  <script src="inversiones/gestion_inversiones.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!-- Vista modular de Caja Menor -->
+<div class="card-section">
+  <div class="section-header">
+    <div>
+      <h3>Saldo Actual de Caja Menor</h3>
+      <p class="muted-text">Fondo disponible calculado a partir del último movimiento registrado</p>
+    </div>
+    <strong id="caja-menor-saldo-actual" class="kpi-value">$ 0</strong>
+  </div>
+
+  <div class="quick-actions">
+    <input type="date" id="cm-filtro-fecha-inicio" title="Fecha inicial" />
+    <input type="date" id="cm-filtro-fecha-fin" title="Fecha final" />
+    <select id="cm-filtro-tipo" title="Tipo de movimiento">
+      <option value="">Todos los movimientos</option>
+      <option value="INGRESO">Ingresos / Reposiciones</option>
+      <option value="GASTO">Gastos menores</option>
+    </select>
+    <button type="button" id="btn-filtrar-caja-menor" class="btn-secondary">
+      Filtrar
+    </button>
+  </div>
+</div>
+
+<!-- Formulario exclusivo del Tesorero -->
+<form id="form-movimiento-caja-menor" class="card-section form-stack oculto">
+  <h3>Registrar Movimiento de Caja Menor</h3>
+
+  <div class="kpi-grid">
+    <div class="field-group">
+      <label for="cm-fecha">Fecha</label>
+      <input type="date" id="cm-fecha" required />
+    </div>
+
+    <div class="field-group">
+      <label for="cm-tipo">Tipo de Movimiento</label>
+      <select id="cm-tipo" required>
+        <option value="GASTO">Gasto menor (-)</option>
+        <option value="INGRESO">Ingreso / Reposición (+)</option>
+      </select>
+    </div>
+
+    <div class="field-group">
+      <label for="cm-monto">Monto (COP)</label>
+      <input type="number" id="cm-monto" min="1" step="0.01" required />
+    </div>
+
+    <div class="field-group">
+      <label for="cm-concepto">Concepto</label>
+      <input
+        type="text"
+        id="cm-concepto"
+        minlength="2"
+        maxlength="200"
+        required
+        placeholder="Ej: Compra de café y elementos de aseo"
+      />
+    </div>
+  </div>
+
+  <div class="field-group">
+    <label for="cm-observaciones">Observaciones / Soporte (opcional)</label>
+    <input
+      type="text"
+      id="cm-observaciones"
+      maxlength="500"
+      placeholder="Ej: Recibo 014 - Papelería central"
+    />
+  </div>
+
+  <div class="quick-actions">
+    <button type="submit" id="btn-guardar-caja-menor" class="btn-primary">
+      Registrar Movimiento
+    </button>
+  </div>
+</form>
+
+<!-- Historial de movimientos -->
+<section class="card-section">
+  <div class="section-header">
+    <h3>Historial de Caja Menor</h3>
+  </div>
+  <div class="tabla-responsive">
+    <table class="tabla-datos">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Tipo</th>
+          <th>Concepto</th>
+          <th>Observaciones</th>
+          <th>Monto</th>
+          <th>Saldo Resultante</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-caja-menor"></tbody>
+    </table>
+  </div>
+</section>

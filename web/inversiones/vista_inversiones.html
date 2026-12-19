@@ -1,0 +1,115 @@
+<!-- Cabecera del módulo: total en inversiones VIGENTES y filtros de búsqueda -->
+<div class="card-section">
+  <div class="section-header">
+    <div>
+      <h3>Total Inversiones Vigentes</h3>
+      <p class="muted-text">Valor invertido más rentabilidad generada en inversiones VIGENTES</p>
+    </div>
+    <!-- Total actualizado dinámicamente desde gestion_inversiones.js -->
+    <strong id="inversiones-total-vigente" class="kpi-value">$ 0</strong>
+  </div>
+
+  <!-- Controles de filtro por estado ('VIGENTE', 'REDIMIDA', 'VENCIDA') y texto -->
+  <div class="quick-actions">
+    <select id="inv-filtro-estado" title="Filtrar por estado">
+      <option value="">Todos los estados</option>
+      <option value="VIGENTE">VIGENTE</option>
+      <option value="REDIMIDA">REDIMIDA</option>
+      <option value="VENCIDA">VENCIDA</option>
+    </select>
+    <input
+      type="text"
+      id="inv-filtro-buscar"
+      placeholder="Buscar entidad o instrumento..."
+      title="Buscar por entidad o instrumento"
+    />
+    <button type="button" id="btn-filtrar-inversiones" class="btn-secondary">
+      Filtrar
+    </button>
+  </div>
+</div>
+
+<!-- Formulario de registro: visible únicamente cuando el usuario tiene permiso de edición (TESORERO) -->
+<form id="form-nueva-inversion" class="card-section form-stack oculto">
+  <h3>Registrar Nueva Inversión</h3>
+
+  <div class="kpi-grid">
+    <div class="field-group">
+      <label for="inv-entidad-instrumento">Entidad o Instrumento</label>
+      <input
+        type="text"
+        id="inv-entidad-instrumento"
+        maxlength="200"
+        required
+        placeholder="Ej: CDT Banco de Bogotá / Fiducuenta"
+      />
+    </div>
+
+    <div class="field-group">
+      <label for="inv-valor-invertido">Valor Invertido (COP)</label>
+      <input type="number" id="inv-valor-invertido" min="1" step="0.01" required />
+    </div>
+
+    <div class="field-group">
+      <label for="inv-rentabilidad">Rentabilidad Generada Inicial (COP)</label>
+      <input type="number" id="inv-rentabilidad" min="0" step="0.01" value="0" />
+    </div>
+
+    <div class="field-group">
+      <label for="inv-tasa">Tasa de Rendimiento % (opcional)</label>
+      <input type="number" id="inv-tasa" min="0" step="0.01" placeholder="Ej: 9.5" />
+    </div>
+
+    <div class="field-group">
+      <label for="inv-fecha-inicio">Fecha de Inicio</label>
+      <input type="date" id="inv-fecha-inicio" required />
+    </div>
+
+    <div class="field-group">
+      <label for="inv-fecha-vencimiento">Fecha de Vencimiento</label>
+      <input type="date" id="inv-fecha-vencimiento" required />
+    </div>
+  </div>
+
+  <div class="field-group">
+    <label for="inv-observaciones">Observaciones (opcional)</label>
+    <input
+      type="text"
+      id="inv-observaciones"
+      maxlength="500"
+      placeholder="Ej: Número de título, condiciones o notas"
+    />
+  </div>
+
+  <div class="quick-actions">
+    <button type="submit" id="btn-guardar-inversion" class="btn-primary">
+      Registrar Inversión
+    </button>
+  </div>
+</form>
+
+<!-- Tabla del portafolio: muestra valores, fechas, estado y acciones disponibles -->
+<section class="card-section">
+  <div class="section-header">
+    <h3>Portafolio de Inversiones</h3>
+  </div>
+  <div class="tabla-responsive">
+    <table class="tabla-datos">
+      <thead>
+        <tr>
+          <th>Entidad / Instrumento</th>
+          <th>Valor Invertido</th>
+          <th>Rentabilidad Generada</th>
+          <th>Valor Total</th>
+          <th>Tasa %</th>
+          <th>Fecha Inicio</th>
+          <th>Fecha Vencimiento</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <!-- Filas generadas dinámicamente por renderizarTablaInversiones() -->
+      <tbody id="tbody-inversiones"></tbody>
+    </table>
+  </div>
+</section>

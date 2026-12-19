@@ -1,0 +1,142 @@
+<!-- Cabecera con saldo consolidado y filtros de consulta -->
+<div class="card-section">
+  <div class="section-header">
+    <div>
+      <h3>Saldo Total en Bancos</h3>
+      <p class="muted-text">Consolidado de saldos de todas las cuentas bancarias registradas</p>
+    </div>
+    <!-- Total actualizado dinámicamente desde gestion_cuentas_bancarias.js -->
+    <strong id="bancos-saldo-total" class="kpi-value">$ 0</strong>
+  </div>
+
+  <!-- Filtros por cuenta, rango de fechas y estado de conciliación -->
+  <div class="quick-actions">
+    <select id="cb-filtro-cuenta" title="Filtrar por cuenta">
+      <option value="">Todas las cuentas</option>
+    </select>
+    <input type="date" id="cb-filtro-fecha-inicio" title="Fecha inicial" />
+    <input type="date" id="cb-filtro-fecha-fin" title="Fecha final" />
+    <select id="cb-filtro-conciliado" title="Estado de conciliación">
+      <option value="">Todos (conciliación)</option>
+      <option value="true">Conciliados</option>
+      <option value="false">Pendientes por conciliar</option>
+    </select>
+    <button type="button" id="btn-filtrar-bancos" class="btn-secondary">
+      Filtrar
+    </button>
+  </div>
+</div>
+
+<!-- Tarjetas individuales por cuenta bancaria registrada -->
+<section class="card-section">
+  <div class="section-header">
+    <h3>Cuentas Registradas</h3>
+  </div>
+  <div id="cb-lista-cuentas" class="kpi-grid"></div>
+</section>
+
+<!-- Formularios exclusivos del Tesorero (ocultos por defecto hasta validar rol) -->
+<div class="kpi-grid">
+  <form id="form-nueva-cuenta-bancaria" class="card-section form-stack oculto">
+    <h3>Nueva Cuenta Bancaria</h3>
+
+    <div class="field-group">
+      <label for="cb-banco">Entidad Bancaria</label>
+      <input type="text" id="cb-banco" maxlength="120" required placeholder="Ej: Banco de Bogotá" />
+    </div>
+
+    <div class="field-group">
+      <label for="cb-tipo-cuenta">Tipo de Cuenta</label>
+      <select id="cb-tipo-cuenta" required>
+        <option value="AHORROS">Ahorros</option>
+        <option value="CORRIENTE">Corriente</option>
+      </select>
+    </div>
+
+    <div class="field-group">
+      <label for="cb-numero-cuenta">Número de Cuenta</label>
+      <input type="text" id="cb-numero-cuenta" maxlength="60" required placeholder="Ej: 123-456789-01" />
+    </div>
+
+    <div class="field-group">
+      <label for="cb-saldo-inicial">Saldo Inicial (COP)</label>
+      <input type="number" id="cb-saldo-inicial" min="0" step="0.01" value="0" required />
+    </div>
+
+    <button type="submit" id="btn-guardar-cuenta-bancaria" class="btn-primary">
+      Guardar Cuenta
+    </button>
+  </form>
+
+  <form id="form-movimiento-bancario" class="card-section form-stack oculto">
+    <h3>Registrar Movimiento Bancario</h3>
+
+    <div class="field-group">
+      <label for="cb-mov-cuenta">Cuenta Bancaria</label>
+      <select id="cb-mov-cuenta" required></select>
+    </div>
+
+    <div class="field-group">
+      <label for="cb-mov-fecha">Fecha</label>
+      <input type="date" id="cb-mov-fecha" required />
+    </div>
+
+    <div class="field-group">
+      <label for="cb-mov-tipo">Tipo de Movimiento</label>
+      <select id="cb-mov-tipo" required>
+        <option value="CREDITO">Crédito / Entrada (+)</option>
+        <option value="DEBITO">Débito / Salida (-)</option>
+      </select>
+    </div>
+
+    <div class="field-group">
+      <label for="cb-mov-monto">Monto (COP)</label>
+      <input type="number" id="cb-mov-monto" min="1" step="0.01" required />
+    </div>
+
+    <div class="field-group">
+      <label for="cb-mov-referencia">Referencia / Soporte (opcional)</label>
+      <input type="text" id="cb-mov-referencia" maxlength="100" placeholder="Ej: Comprobante 8841" />
+    </div>
+
+    <div class="field-group">
+      <label for="cb-mov-descripcion">Descripción</label>
+      <input type="text" id="cb-mov-descripcion" maxlength="250" required placeholder="Ej: Consignación ofrendas" />
+    </div>
+
+    <div class="field-group">
+      <label>
+        <input type="checkbox" id="cb-mov-conciliado" />
+        Marcar como conciliado con extracto
+      </label>
+    </div>
+
+    <button type="submit" id="btn-guardar-movimiento-bancario" class="btn-primary">
+      Registrar Movimiento
+    </button>
+  </form>
+</div>
+
+<!-- Tabla histórica de movimientos y estado de conciliación -->
+<section class="card-section">
+  <div class="section-header">
+    <h3>Movimientos y Conciliación Bancaria</h3>
+  </div>
+  <div class="tabla-responsive">
+    <table class="tabla-datos">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Cuenta</th>
+          <th>Tipo</th>
+          <th>Referencia</th>
+          <th>Descripción</th>
+          <th>Monto</th>
+          <th>Conciliado</th>
+        </tr>
+      </thead>
+      <!-- Filas generadas dinámicamente por renderizarMovimientosBancarios() -->
+      <tbody id="tbody-movimientos-bancarios"></tbody>
+    </table>
+  </div>
+</section>
