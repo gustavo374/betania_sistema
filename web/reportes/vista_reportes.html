@@ -1,0 +1,65 @@
+<!-- Cabecera del módulo de Reportes: rango de fechas y botones de exportación -->
+<div class="card-section">
+  <div class="section-header">
+    <div>
+      <h3>Reportes Financieros (Excel y PDF)</h3>
+      <p class="muted-text">Consolidado de saldos, cartera y movimientos del período seleccionado</p>
+    </div>
+  </div>
+
+  <!-- Filtros de período y acciones de consulta/descarga -->
+  <div class="quick-actions">
+    <input type="date" id="rep-fecha-inicio" title="Fecha inicial" />
+    <input type="date" id="rep-fecha-fin" title="Fecha final" />
+    <button type="button" id="btn-consultar-reporte" class="btn-secondary">
+      Actualizar Consolidado
+    </button>
+    <button type="button" id="btn-exportar-excel" class="btn-primary">
+      Descargar Excel (.xlsx)
+    </button>
+    <button type="button" id="btn-exportar-pdf" class="btn-secondary">
+      Descargar PDF (.pdf)
+    </button>
+  </div>
+</div>
+
+<!-- Tarjetas resumen del consolidado -->
+<section class="card-section">
+  <div class="kpi-grid">
+    <article class="kpi-card">
+      <span class="kpi-label">Liquidez Total</span>
+      <strong id="rep-liquidez-total" class="kpi-value">$ 0</strong>
+      <small class="kpi-hint">Caja menor + bancos + inversiones vigentes</small>
+    </article>
+
+    <article class="kpi-card">
+      <span class="kpi-label">Posición Neta Cartera</span>
+      <strong id="rep-posicion-cartera" class="kpi-value">$ 0</strong>
+      <small class="kpi-hint">Cuentas por cobrar menos cuentas por pagar</small>
+    </article>
+
+    <article class="kpi-card">
+      <span class="kpi-label">Flujo Neto del Período</span>
+      <strong id="rep-flujo-neto" class="kpi-value">$ 0</strong>
+      <small class="kpi-hint">Entradas menos salidas en rango seleccionado</small>
+    </article>
+  </div>
+</section>
+
+<!-- Tabla de vista previa del consolidado -->
+<section class="card-section">
+  <div class="section-header">
+    <h3>Detalle del Consolidado</h3>
+  </div>
+  <div class="tabla-responsive">
+    <table class="tabla-datos">
+      <thead>
+        <tr>
+          <th>Rubro</th>
+          <th>Valor (COP)</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-reportes-consolidado"></tbody>
+    </table>
+  </div>
+</section>

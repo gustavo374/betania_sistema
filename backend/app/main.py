@@ -10,6 +10,8 @@ from app.ingresos_gastos.gestion_ingresos_gastos import router as gestion_ingres
 from app.caja_menor.gestion_caja_menor import router as caja_menor_router
 from app.cuentas_bancarias.gestion_cuentas_bancarias import router as cuentas_bancarias_router
 from app.inversiones.gestion_inversiones import router as inversiones_router
+from app.cartera.gestion_cartera import router as cartera_router
+from app.reportes.gestion_reportes import router as reportes_router
 
 app = FastAPI(
     title=settings.app_name,
@@ -31,6 +33,8 @@ app.include_router(gestion_ingresos_gastos)
 app.include_router(caja_menor_router)
 app.include_router(cuentas_bancarias_router)
 app.include_router(inversiones_router)
+app.include_router(cartera_router)
+app.include_router(reportes_router)
 
 @app.get("/")
 def inicio():

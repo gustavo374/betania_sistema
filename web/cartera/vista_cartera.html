@@ -1,0 +1,181 @@
+<!-- Cabecera de cartera: muestra totales pendientes por cobrar y por pagar, más filtros -->
+<div class="card-section">
+  <div class="kpi-grid">
+    <article class="kpi-card">
+      <span class="kpi-label">Total Saldo por Cobrar</span>
+      <!-- Actualizado dinámicamente desde gestion_cartera.js -->
+      <strong id="cartera-total-por-cobrar" class="kpi-value">$ 0</strong>
+      <small class="kpi-hint">Obligaciones pendientes a favor de la iglesia</small>
+    </article>
+
+    <article class="kpi-card">
+      <span class="kpi-label">Total Saldo por Pagar</span>
+      <!-- Actualizado dinámicamente desde gestion_cartera.js -->
+      <strong id="cartera-total-por-pagar" class="kpi-value">$ 0</strong>
+      <small class="kpi-hint">Compromisos pendientes con terceros/acreedores</small>
+    </article>
+  </div>
+
+  <!-- Filtros comunes para consultar cuentas por cobrar y por pagar -->
+  <div class="quick-actions">
+    <select id="cart-filtro-estado" title="Filtrar por estado">
+      <option value="">Todos los estados</option>
+      <option value="PENDIENTE">PENDIENTE</option>
+      <option value="PARCIAL">PARCIAL</option>
+      <option value="RECAUDADA">RECAUDADA (Cobrar)</option>
+      <option value="PAGADA">PAGADA (Pagar)</option>
+    </select>
+    <input
+      type="text"
+      id="cart-filtro-buscar"
+      placeholder="Buscar deudor, acreedor o concepto..."
+      title="Buscar por tercero o concepto"
+    />
+    <button type="button" id="btn-filtrar-cartera" class="btn-secondary">
+      Filtrar
+    </button>
+  </div>
+</div>
+
+<!-- Formularios exclusivos del Tesorero (ocultos por defecto para roles de solo consulta) -->
+<div class="kpi-grid">
+  <!-- Formulario para crear una cuenta por cobrar -->
+  <form id="form-nueva-cxc" class="card-section form-stack oculto">
+    <h3>Nueva Cuenta por Cobrar</h3>
+
+    <div class="field-group">
+      <label for="cxc-deudor">Deudor</label>
+      <input
+        type="text"
+        id="cxc-deudor"
+        maxlength="150"
+        required
+        placeholder="Ej: Ministerio Juvenil / Tercero"
+      />
+    </div>
+
+    <div class="field-group">
+      <label for="cxc-concepto">Concepto</label>
+      <input
+        type="text"
+        id="cxc-concepto"
+        maxlength="220"
+        required
+        placeholder="Ej: Préstamo o aporte pendiente"
+      />
+    </div>
+
+    <div class="field-group">
+      <label for="cxc-monto-total">Monto Total (COP)</label>
+      <input type="number" id="cxc-monto-total" min="1" step="0.01" required />
+    </div>
+
+    <div class="field-group">
+      <label for="cxc-fecha-emision">Fecha de Emisión (opcional)</label>
+      <input type="date" id="cxc-fecha-emision" />
+    </div>
+
+    <div class="field-group">
+      <label for="cxc-fecha-vencimiento">Fecha de Vencimiento</label>
+      <input type="date" id="cxc-fecha-vencimiento" required />
+    </div>
+
+    <button type="submit" id="btn-guardar-cxc" class="btn-primary">
+      Registrar Cuenta por Cobrar
+    </button>
+  </form>
+
+  <!-- Formulario para crear una cuenta por pagar -->
+  <form id="form-nueva-cxp" class="card-section form-stack oculto">
+    <h3>Nueva Cuenta por Pagar</h3>
+
+    <div class="field-group">
+      <label for="cxp-acreedor">Acreedor o Tercero</label>
+      <input
+        type="text"
+        id="cxp-acreedor"
+        maxlength="150"
+        required
+        placeholder="Ej: Proveedor servicios / Arrendador"
+      />
+    </div>
+
+    <div class="field-group">
+      <label for="cxp-concepto">Concepto</label>
+      <input
+        type="text"
+        id="cxp-concepto"
+        maxlength="220"
+        required
+        placeholder="Ej: Factura o compromiso pendiente"
+      />
+    </div>
+
+    <div class="field-group">
+      <label for="cxp-monto-total">Monto Total (COP)</label>
+      <input type="number" id="cxp-monto-total" min="1" step="0.01" required />
+    </div>
+
+    <div class="field-group">
+      <label for="cxp-fecha-emision">Fecha de Emisión (opcional)</label>
+      <input type="date" id="cxp-fecha-emision" />
+    </div>
+
+    <div class="field-group">
+      <label for="cxp-fecha-vencimiento">Fecha de Vencimiento</label>
+      <input type="date" id="cxp-fecha-vencimiento" required />
+    </div>
+
+    <button type="submit" id="btn-guardar-cxp" class="btn-primary">
+      Registrar Cuenta por Pagar
+    </button>
+  </form>
+</div>
+
+<!-- Tabla de cuentas por cobrar -->
+<section class="card-section">
+  <div class="section-header">
+    <h3>Cuentas por Cobrar</h3>
+  </div>
+  <div class="tabla-responsive">
+    <table class="tabla-datos">
+      <thead>
+        <tr>
+          <th>Deudor</th>
+          <th>Concepto</th>
+          <th>Emisión</th>
+          <th>Vencimiento</th>
+          <th>Monto Total</th>
+          <th>Saldo Pendiente</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-cxc"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Tabla de cuentas por pagar -->
+<section class="card-section">
+  <div class="section-header">
+    <h3>Cuentas por Pagar</h3>
+  </div>
+  <div class="tabla-responsive">
+    <table class="tabla-datos">
+      <thead>
+        <tr>
+          <th>Acreedor o Tercero</th>
+          <th>Concepto</th>
+          <th>Emisión</th>
+          <th>Vencimiento</th>
+          <th>Monto Total</th>
+          <th>Saldo Pendiente</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-cxp"></tbody>
+    </table>
+  </div>
+</section>

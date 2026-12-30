@@ -9,6 +9,7 @@ from app.security import obtener_usuario_actual, requerir_tesorero
 
 router = APIRouter(prefix="/movimientos", tags=["Ingresos y Gastos"])
 
+
 # Categorías y subcategorías alineadas con el esquema PostgreSQL y el documento del proyecto
 CategoriaIngreso = Literal[
     "DIEZMOS",
@@ -39,6 +40,7 @@ class IngresoCreate(BaseModel):
     categoria: CategoriaIngreso
     descripcion: Optional[str] = Field(default=None, max_length=250)
     monto: float = Field(gt=0)
+    
 
 
 class IngresoUpdate(BaseModel):
@@ -54,6 +56,7 @@ class GastoCreate(BaseModel):
     subcategoria: SubcategoriaGasto
     descripcion: Optional[str] = Field(default=None, max_length=250)
     monto: float = Field(gt=0)
+   
 
 
 class GastoUpdate(BaseModel):

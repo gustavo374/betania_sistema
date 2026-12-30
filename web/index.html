@@ -119,14 +119,20 @@
           <span class="badge-tesorero">Permiso de registro y edición activo</span>
         </div>
         <div class="quick-actions">
-          <button class="btn-primary" type="button">+ Registrar Ingreso</button>
-          <button class="btn-primary" type="button">+ Registrar Gasto</button>
-          <button class="btn-secondary" type="button">+ Movimiento Caja Menor</button>
-          <button class="btn-secondary" type="button">+ Movimiento Bancario</button>
+          <button type="button" id="btn-accion-ingreso" data-accion="ingreso" class="btn-secondary">
+            + Registrar Ingreso
+          </button>
+          <button type="button" id="btn-accion-gasto" data-accion="gasto" class="btn-secondary">
+            + Registrar Gasto
+          </button>
+          <!--<button class="btn-secondary" type="button">+ Movimiento Caja Menor</button>-->
+          <button type="button" id="btn-accion-banco" data-accion="banco" class="btn-secondary">
+            + Movimiento Bancario
+          </button>
         </div>
-      </section>
+      </section> 
 
-      <!-- Panel informativo para todos los roles -->
+      Panel informativo para todos los roles 
       <section class="card-section">
         <div class="section-header">
           <h3 id="titulo-detalle-modulo">Estado de Conexión y Permisos</h3>
@@ -140,6 +146,8 @@
       <div id="contenedor-caja-menor" class="oculto"></div>
       <div id="contenedor-cuentas-bancarias" class="oculto"></div>
       <div id="contenedor-inversiones" class="oculto"></div>
+      <div id="contenedor-cartera" class="oculto"></div>
+      <div id="contenedor-reportes" class="oculto"></div>
     </section>
   </div>
 
@@ -148,6 +156,8 @@
   <script src="caja_menor/gestion_caja_menor.js"></script>
   <script src="cuentas_bancarias/gestion_cuentas_bancarias.js"></script>
   <script src="inversiones/gestion_inversiones.js"></script>
+  <script src="cartera/gestion_cartera.js"></script>
+  <script src="reportes/gestion_reportes.js"></script>
   <script src="js/app.js"></script>
 
 </body>
