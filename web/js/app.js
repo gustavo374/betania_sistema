@@ -25,6 +25,9 @@ const contenedorCuentasBancarias = document.getElementById("contenedor-cuentas-b
 const contenedorInversiones = document.getElementById("contenedor-inversiones");
 const contenedorCartera = document.getElementById("contenedor-cartera");
 const contenedorReportes = document.getElementById("contenedor-reportes");
+// [NUEVO] contenedor para el modulo de usuarios para restablecer contraseñas
+const contenedorAdminUsuarios = document.getElementById("contenedor-admin-usuarios");
+
 
 // Variables de estado global para conservar el usuario y evitar recargar vistas ya inyectadas
 let usuarioActual = null;
@@ -34,6 +37,7 @@ let vistaCuentasBancariasCargada = false;
 let vistaInversionesCargada = false;
 let vistaCarteraCargada = false;
 let vistaReportesCargada = false;
+let vistaAdminUsuariosCargada = false;
 
 // Textos orientativos en lenguaje sencillo para cada módulo del sistema
 const INFO_MODULOS = {
@@ -105,6 +109,9 @@ function activarModuloEnUI(clave) {
   if (contenedorReportes) {
     contenedorReportes.classList.toggle("oculto", clave !== "reportes");
   }
+  if (contenedorAdminUsuarios){
+    contenedorAdminUsuarios.classList.toggle("oculto", clave !== "usuarios");
+  }
 }
 
 // Maneja el envío del formulario de inicio de sesión
@@ -156,6 +163,12 @@ async function mostrarPanelUsuario(usuario) {
   badgeRol.textContent = usuario.rol;
   subtituloUsuario.textContent = `Sesión activa: ${usuario.nombre_completo} (${usuario.usuario})`;
 
+  // [NUEVO] Oculta o muestra el boton del menu de usuarios segun el rol
+  const navUsuarios = document.querySelector('.nav-item[data-modulo="usuarios"]');
+  if (navUsuarios) {
+    navUsuarios.classList.toggle("oculto", !Boolean(usuario.puede_editar));
+  }
+
   if (usuario.puede_editar) {
     bannerPermisos.textContent = "Modo Administración (Tesorero)";
     bannerPermisos.classList.add("editor");
@@ -185,12 +198,25 @@ async function mostrarPanelUsuario(usuario) {
   if (vistaCarteraCargada && typeof configurarPermisosCartera === "function") {
     configurarPermisosCartera(Boolean(usuario.puede_editar));
   }
+  // [NUEVO] Sincroniza permisos y recarga el combo de usuarios si el módulo ya estaba cargado
+  if (vistaAdminUsuariosCargada && typeof configurarPermisosAdminUsuarios === "function") {
+    configurarPermisosAdminUsuarios(Boolean(usuario.puede_editar));
+    if (usuario.puede_editar && typeof cargarUsuariosParaAdmin === "function") {
+      await cargarUsuariosParaAdmin();
+    }
+  }
 }
 
 // Cambia de módulo en el menú lateral y carga bajo demanda el módulo seleccionado
 document.querySelectorAll(".nav-item").forEach((boton) => {
   boton.addEventListener("click", async () => {
     const clave = boton.dataset.modulo;
+
+    // [NUEVO] Evita que roles de solo consulta entren a administración de usuarios por DOM
+    if (clave === "usuarios" && !usuarioActual?.puede_editar) {
+      return;
+    }
+
     activarModuloEnUI(clave);
 
     if (clave === "ingresos-gastos") {
@@ -205,6 +231,8 @@ document.querySelectorAll(".nav-item").forEach((boton) => {
       await abrirModuloCartera();
     } else if (clave === "reportes") {
       await abrirModuloReportes();
+    } else if (clave === "usuarios") {
+      await abrirModuloAdminUsuarios();
     }
   });
 });
@@ -428,6 +456,37 @@ async function abrirModuloReportes() {
   }
 }
 
+// [NUEVO] Función modular para cargar usuarios/vista_restablecer_clave.html una sola vez
+async function abrirModuloAdminUsuarios() {
+  if (!contenedorAdminUsuarios || !usuarioActual?.puede_editar) return;
+
+  try {
+    if (!vistaAdminUsuariosCargada) {
+      const respuesta = await fetch("usuarios/vista_restablecer_clave.html");
+      if (!respuesta.ok) {
+        throw new Error("No se pudo cargar la vista de administración de usuarios");
+      }
+
+      contenedorAdminUsuarios.innerHTML = await respuesta.text();
+      vistaAdminUsuariosCargada = true;
+
+      if (typeof inicializarEventosAdminUsuarios === "function") {
+        inicializarEventosAdminUsuarios();
+      }
+    }
+
+    if (typeof configurarPermisosAdminUsuarios === "function") {
+      configurarPermisosAdminUsuarios(Boolean(usuarioActual?.puede_editar));
+    }
+
+    if (typeof cargarUsuariosParaAdmin === "function") {
+      await cargarUsuariosParaAdmin();
+    }
+  } catch (error) {
+    console.error("Error al abrir el módulo de Usuarios y Claves:", error);
+  }
+}
+
 // Cierra sesión borrando el token, limpiando el estado y ocultando vistas modulares abiertas
 btnCerrarSesion.addEventListener("click", () => {
   sessionStorage.removeItem("betania_token");
@@ -438,6 +497,7 @@ btnCerrarSesion.addEventListener("click", () => {
   if (contenedorInversiones) contenedorInversiones.classList.add("oculto");
   if (contenedorCartera) contenedorCartera.classList.add("oculto");
   if (contenedorReportes) contenedorReportes.classList.add("oculto");
+  if (contenedorAdminUsuarios) contenedorAdminUsuarios.classList.add("oculto");
   vistaPanel.classList.add("oculto");
   vistaLogin.classList.remove("oculto");
 });

@@ -1,0 +1,52 @@
+<!-- Módulo administrativo: restablecimiento de clave (exclusivo TESORERO) -->
+<section id="seccion-admin-usuarios" class="card-section oculto">
+  <div class="section-header">
+    <div>
+      <h3>Restablecer Contraseña de Usuarios</h3>
+      <p class="muted-text">Asignación administrativa de nueva clave para cuentas activas</p>
+    </div>
+  </div>
+
+  <form id="form-restablecer-clave-admin" class="form-stack">
+    <div class="kpi-grid">
+      <div class="field-group">
+        <label for="admin-usuario-select">Usuario</label>
+        <select id="admin-usuario-select" required>
+          <option value="">Seleccione un usuario...</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="admin-clave-nueva">Nueva Contraseña</label>
+        <input
+          type="password"
+          id="admin-clave-nueva"
+          minlength="8"
+          maxlength="128"
+          required
+          autocomplete="new-password"
+        />
+      </div>
+
+      <div class="field-group">
+        <label for="admin-confirmar-clave">Confirmar Contraseña</label>
+        <input
+          type="password"
+          id="admin-confirmar-clave"
+          minlength="8"
+          maxlength="128"
+          required
+          autocomplete="new-password"
+        />
+      </div>
+    </div>
+
+    <div class="quick-actions">
+      <button type="submit" id="btn-restablecer-clave-admin" class="btn-primary">
+        Restablecer Contraseña
+      </button>
+    </div>
+  </form>
+
+  <p id="admin-clave-mensaje" class="muted-text oculto"></p>
+</section>
